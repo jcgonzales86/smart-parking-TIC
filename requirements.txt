@@ -1,0 +1,6 @@
+paho-mqtt
+streamlit
+pandas
+requests
+python-dotenv
+pytest

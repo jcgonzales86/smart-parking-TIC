@@ -1,0 +1,19 @@
+# Entorno virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credenciales
+.env
+
+# Visual Studio Code
+.vscode/
+
+# Archivos generados
+data/*.json
+
+# Archivos temporales
+*.log
