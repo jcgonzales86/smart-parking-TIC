@@ -1,0 +1,44 @@
+
+# Repositorio Git
+.git/
+.github/
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos Python generados
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Credenciales
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Visual Studio Code
+.vscode/
+
+# Datos generados
+data/
+
+# Pruebas y documentación
+tests/
+docs/
+automation/
+README.md
+
+# Componentes no contenerizados
+monitor.py
+simulator.py
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
