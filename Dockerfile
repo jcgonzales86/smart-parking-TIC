@@ -2,6 +2,9 @@
 # Imagen base de Python
 FROM python:3.13.7-slim
 
+LABEL org.opencontainers.image.source="https://github.com/jcgonzales86/smart-parking-TIC"
+LABEL org.opencontainers.image.description="Smart Parking TIC - IoT monitoring dashboard"
+
 # Variables de entorno
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
