@@ -1,0 +1,114 @@
+{
+  "name": "Smart Parking - Automatizacion de Alertas",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "smart-parking-alert",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ce32d002-87a5-4a91-bc42-a2bcfd3fe9c6",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "876b3d58-4119-4ccd-b58f-1335e3b07556",
+              "leftValue": "={{ $json.body.nivel }}",
+              "rightValue": "CRITICO",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "229d8a6a-7c67-4f07-870f-39b052e5c21a",
+              "leftValue": "={{ $json.body.nivel }}",
+              "rightValue": "LLENO",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ae798a71-ddce-447c-a55e-386127e8d710",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "REEMPLAZAR_CHAT_ID",
+        "text": "=\n{{ [\n  \"🚨 SMART PARKING TIC\",\n  \"ALERTA DE OCUPACIÓN\",\n  \"\",\n  \"🔴 Nivel: \" + $json.body.nivel,\n  \"\",\n  \"🚗 Ocupados: \" + $json.body.ocupados + \"/\" + $json.body.capacidad_total,\n  \"🅿️ Disponibles: \" + $json.body.disponibles,\n  \"📊 Ocupación: \" + $json.body.porcentaje_ocupacion + \"%\",\n  \"\",\n  \"DISTRIBUCIÓN POR ZONAS\",\n  \"• Zona A: \" + $json.body.zona_a_disponibles + \" disponibles\",\n  \"• Zona B: \" + $json.body.zona_b_disponibles + \" disponibles\",\n  \"\",\n  \"⚠️ \" + ($json.body.nivel === \"LLENO\"\n    ? \"Restringir temporalmente el ingreso de vehículos.\"\n    : \"Monitorear el ingreso de nuevos vehículos.\"),\n  \"\",\n  \"🕒 Fecha: \" + $json.body.ultima_actualizacion,\n  \"\",\n  \"Smart Parking | Monitoreo IoT\"\n].join(\"\\n\") }}\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "f81208e8-91bb-4c2e-8338-cc2406cc2aa4",
+      "name": "Send a text message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
