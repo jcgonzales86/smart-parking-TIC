@@ -1,13 +1,20 @@
 # Entorno virtual
 .venv/
+venv/
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
+.coverage
+htmlcov/
 
 # Credenciales
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
 # Visual Studio Code
 .vscode/
@@ -17,3 +24,14 @@ data/*.json
 
 # Archivos temporales
 *.log
+*.tmp
+*.bak
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Distribucion
+build/
+dist/
+*.egg-info/
